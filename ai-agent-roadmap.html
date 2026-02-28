@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30-Day AI Agent Mastery Roadmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent1: #00ffaa;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --accent4: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(0,255,170,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,170,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 60px;
+    animation: fadeDown 0.8s ease forwards;
+  }
+
+  .header .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--accent1);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .header h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 0%, var(--accent1) 50%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .header p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* About Claude box */
+  .about-claude {
+    background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(0,255,170,0.05));
+    border: 1px solid rgba(124,58,237,0.4);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 56px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    align-items: start;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .claude-icon {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent1));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .about-claude h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent1);
+    margin-bottom: 8px;
+  }
+
+  .about-claude p {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .capabilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .cap-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(0,255,170,0.3);
+    color: var(--accent1);
+    background: rgba(0,255,170,0.05);
+  }
+
+  /* Phase labels */
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    margin-top: 48px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .phase-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .phase-line {
+    flex: 1;
+    height: 1px;
+    opacity: 0.3;
+  }
+
+  .phase-1 .phase-badge { background: rgba(0,255,170,0.15); color: var(--accent1); border: 1px solid var(--accent1); }
+  .phase-1 .phase-line { background: var(--accent1); }
+  .phase-2 .phase-badge { background: rgba(124,58,237,0.15); color: #a78bfa; border: 1px solid #7c3aed; }
+  .phase-2 .phase-line { background: #7c3aed; }
+  .phase-3 .phase-badge { background: rgba(245,158,11,0.15); color: var(--accent3); border: 1px solid var(--accent3); }
+  .phase-3 .phase-line { background: var(--accent3); }
+  .phase-4 .phase-badge { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid var(--accent4); }
+  .phase-4 .phase-line { background: var(--accent4); }
+
+  /* Days grid */
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .day-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    transition: width 0.3s ease;
+    opacity: 0.8;
+  }
+
+  .day-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,255,255,0.15);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .day-card:hover::before { width: 5px; }
+
+  .phase-1-card::before { background: var(--accent1); }
+  .phase-2-card::before { background: var(--accent2); }
+  .phase-3-card::before { background: var(--accent3); }
+  .phase-4-card::before { background: var(--accent4); }
+
+  .phase-1-card:hover { box-shadow: 0 12px 40px rgba(0,255,170,0.1); }
+  .phase-2-card:hover { box-shadow: 0 12px 40px rgba(124,58,237,0.1); }
+  .phase-3-card:hover { box-shadow: 0 12px 40px rgba(245,158,11,0.1); }
+  .phase-4-card:hover { box-shadow: 0 12px 40px rgba(239,68,68,0.1); }
+
+  .day-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    opacity: 0.5;
+  }
+
+  .day-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    color: #f1f5f9;
+  }
+
+  .day-task {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .day-emoji {
+    font-size: 20px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  /* Flow arrows between phases */
+  .flow-arrow {
+    text-align: center;
+    padding: 20px 0 4px;
+    color: var(--muted);
+    font-size: 20px;
+    opacity: 0.4;
+  }
+
+  /* Milestone banner */
+  .milestone {
+    margin: 32px 0 16px;
+    padding: 16px 24px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .milestone-green { background: rgba(0,255,170,0.07); border: 1px solid rgba(0,255,170,0.25); color: var(--accent1); }
+  .milestone-purple { background: rgba(124,58,237,0.07); border: 1px solid rgba(124,58,237,0.35); color: #a78bfa; }
+  .milestone-amber { background: rgba(245,158,11,0.07); border: 1px solid rgba(245,158,11,0.3); color: var(--accent3); }
+  .milestone-red { background: rgba(239,68,68,0.07); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; }
+
+  /* Tools section */
+  .tools-section {
+    margin-top: 64px;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .tools-section h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--accent1);
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  .tool-item {
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    font-size: 0.82rem;
+  }
+
+  .tool-item strong {
+    display: block;
+    color: #fff;
+    margin-bottom: 4px;
+    font-size: 0.88rem;
+  }
+
+  .tool-item span { color: var(--muted); }
+
+  /* Completion tracker */
+  .progress-bar-wrap {
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 1s ease;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Checked state */
+  .day-card.done {
+    opacity: 0.5;
+  }
+  .day-card.done .day-title::after {
+    content: ' ✓';
+    color: var(--accent1);
+  }
+
+  .check-hint {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <span class="tag">Your AI Journey Starts Here</span>
+    <h1>30-Day AI Agent<br>Mastery Roadmap</h1>
+    <p>From zero to building autonomous agents with Claude Code — one focused task per day.</p>
+  </div>
+
+  <!-- About Claude -->
+  <div class="about-claude">
+    <div class="claude-icon">🤖</div>
+    <div>
+      <h2>Hi! I'm Claude — your AI learning companion</h2>
+      <p>I'm an AI assistant made by Anthropic. Think of me as a brilliant collaborator: I can write and debug code, explain complex concepts, brainstorm ideas, analyze data, create documents, and most importantly — help you build and supervise your own AI agents. I don't just answer questions; I can work alongside you as you grow.</p>
+      <div class="capabilities">
+        <span class="cap-tag">Code Generation</span>
+        <span class="cap-tag">Debugging</span>
+        <span class="cap-tag">Agent Design</span>
+        <span class="cap-tag">Workflow Automation</span>
+        <span class="cap-tag">Explain Concepts</span>
+        <span class="cap-tag">Tool Integration</span>
+        <span class="cap-tag">File Creation</span>
+        <span class="cap-tag">Web Search</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="progress-bar-wrap">
+    <div class="progress-info">
+      <span id="done-count">0 / 30 DAYS COMPLETE</span>
+      <span id="done-pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+  </div>
+  <p class="check-hint">↓ CLICK ANY CARD TO MARK COMPLETE ↓</p>
+
+  <!-- PHASE 1 -->
+  <div class="phase-header phase-1">
+    <div class="phase-badge">Phase 1 · Days 1–7</div>
+    <div class="phase-line"></div>
+    <span style="font-size:12px;color:var(--muted);flex-shrink:0">FOUNDATIONS</span>
+  </div>
+
+  <div class="days-grid">
+    <div class="day-card phase-1-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🔧</span>
+      <div class="day-num">DAY 01</div>
+      <div class="day-title">Install Claude Code & Setup Environment</div>
+      <div class="day-task">Install Node.js, run <code>npm install -g @anthropic-ai/claude-code</code>, get your API key from console.anthropic.com. Create your first project folder.</div>
+    </div>
+    <div class="day-card phase-1-card" onclick="toggleDone(this)">
+      <span class="day-emoji">💬</span>
+      <div class="day-num">DAY 02</div>
+      <div class="day-title">First Claude Code Conversation</div>
+      <div class="day-task">Open a folder, run <code>claude</code> in terminal. Ask it to explain itself. Practice giving clear instructions. Learn the /help commands.</div>
+    </div>
+    <div class="day-card phase-1-card" onclick="toggleDone(this)">
+      <span class="day-emoji">📁</span>
+      <div class="day-num">DAY 03</div>
+      <div class="day-title">Understand How Agents Read Files</div>
+      <div class="day-task">Ask Claude Code to read, summarize, and modify a text file. Learn how it browses your project. Practice file-based prompts.</div>
+    </div>
+    <div class="day-card phase-1-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🐍</span>
+      <div class="day-num">DAY 04</div>
+      <div class="day-title">Python Basics for Agent Scripts</div>
+      <div class="day-task">Learn just enough Python: variables, loops, functions, reading/writing files. Ask Claude to teach you with examples relevant to automation.</div>
+    </div>
+    <div class="day-card phase-1-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🔑</span>
+      <div class="day-num">DAY 05</div>
+      <div class="day-title">Anthropic API Fundamentals</div>
+      <div class="day-task">Make your first raw API call using Python. Send a message, receive a response. Understand tokens, model names, and max_tokens.</div>
+    </div>
+    <div class="day-card phase-1-card" onclick="toggleDone(this)">
+      <span class="day-emoji">📝</span>
+      <div class="day-num">DAY 06</div>
+      <div class="day-title">Prompting Like a Pro</div>
+      <div class="day-task">Study prompt engineering: system prompts, role-setting, chain-of-thought, few-shot examples. Build a personal "prompt library" file.</div>
+    </div>
+    <div class="day-card phase-1-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🏆</span>
+      <div class="day-num">DAY 07</div>
+      <div class="day-title">Mini Project: Daily Briefing Script</div>
+      <div class="day-task">Build a Python script that reads a to-do list file and asks Claude to prioritize and summarize your day. Your first real AI assistant!</div>
+    </div>
+  </div>
+
+  <div class="milestone milestone-green">🎯 <span>Week 1 Milestone: You can talk to Claude programmatically and have your first automation script running.</span></div>
+
+  <div class="flow-arrow">↓</div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-header phase-2">
+    <div class="phase-badge">Phase 2 · Days 8–16</div>
+    <div class="phase-line"></div>
+    <span style="font-size:12px;color:var(--muted);flex-shrink:0">TOOLS & MEMORY</span>
+  </div>
+
+  <div class="days-grid">
+    <div class="day-card phase-2-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🛠️</span>
+      <div class="day-num">DAY 08</div>
+      <div class="day-title">Tool Use: Give Your Agent Superpowers</div>
+      <div class="day-task">Learn Claude's tool use (function calling) API. Define a custom tool (e.g., get_weather). Watch Claude decide when to call it.</div>
+    </div>
+    <div class="day-card phase-2-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🌐</span>
+      <div class="day-num">DAY 09</div>
+      <div class="day-title">Web Search Tool Integration</div>
+      <div class="day-task">Connect a search tool (Brave API or SerpAPI). Build an agent that searches the web before answering. Test it with real questions.</div>
+    </div>
+    <div class="day-card phase-2-card" onclick="toggleDone(this)">
+      <span class="day-emoji">📧</span>
+      <div class="day-num">DAY 10</div>
+      <div class="day-title">Connect Gmail or Email API</div>
+      <div class="day-task">Use Gmail API or SMTP to let your agent read/send emails. Build a script that summarizes unread emails each morning.</div>
+    </div>
+    <div class="day-card phase-2-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🗃️</span>
+      <div class="day-num">DAY 11</div>
+      <div class="day-title">Give Your Agent Memory</div>
+      <div class="day-task">Learn about conversation history. Build a simple JSON-based memory file. Agent remembers your preferences between sessions.</div>
+    </div>
+    <div class="day-card phase-2-card" onclick="toggleDone(this)">
+      <span class="day-emoji">📊</span>
+      <div class="day-num">DAY 12</div>
+      <div class="day-title">Structured Outputs & JSON</div>
+      <div class="day-task">Make Claude return clean JSON data. Parse it in Python. Build a task extractor — feed it a messy email, get back a structured task list.</div>
+    </div>
+    <div class="day-card phase-2-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🔁</span>
+      <div class="day-num">DAY 13</div>
+      <div class="day-title">Agentic Loops: Think → Act → Observe</div>
+      <div class="day-task">Build your first ReAct-style loop. Agent thinks about a task, takes an action (calls a tool), reads the result, then decides next step.</div>
+    </div>
+    <div class="day-card phase-2-card" onclick="toggleDone(this)">
+      <span class="day-emoji">⏰</span>
+      <div class="day-num">DAY 14</div>
+      <div class="day-title">Schedule Agents with Cron Jobs</div>
+      <div class="day-task">Use cron (Mac/Linux) or Task Scheduler (Windows) to run your agent automatically. Set up a morning briefing at 8am daily.</div>
+    </div>
+    <div class="day-card phase-2-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🧱</span>
+      <div class="day-num">DAY 15</div>
+      <div class="day-title">Explore MCP (Model Context Protocol)</div>
+      <div class="day-task">Learn what MCP servers are — they let Claude connect to apps like Notion, Slack, GitHub. Set up one MCP server of your choice.</div>
+    </div>
+    <div class="day-card phase-2-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🏗️</span>
+      <div class="day-num">DAY 16</div>
+      <div class="day-title">Mini Project: Email + Task Manager Agent</div>
+      <div class="day-task">Combine Days 10–15. Agent reads emails, extracts tasks to a JSON file, prioritizes them, then sends you a summary. Runs on a schedule.</div>
+    </div>
+  </div>
+
+  <div class="milestone milestone-purple">⚡ <span>Week 2 Milestone: Your agent can use external tools, has memory, runs on a schedule, and handles real workflows.</span></div>
+
+  <div class="flow-arrow">↓</div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-header phase-3">
+    <div class="phase-badge">Phase 3 · Days 17–24</div>
+    <div class="phase-line"></div>
+    <span style="font-size:12px;color:var(--muted);flex-shrink:0">MULTI-AGENT SYSTEMS</span>
+  </div>
+
+  <div class="days-grid">
+    <div class="day-card phase-3-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🤝</span>
+      <div class="day-num">DAY 17</div>
+      <div class="day-title">Multi-Agent Architecture Concepts</div>
+      <div class="day-task">Study orchestrator vs. subagent patterns. Learn when to split work across multiple agents. Draw your personal automation architecture on paper.</div>
+    </div>
+    <div class="day-card phase-3-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🎯</span>
+      <div class="day-num">DAY 18</div>
+      <div class="day-title">Build an Orchestrator Agent</div>
+      <div class="day-task">Create a "manager" agent that receives a big goal, breaks it into subtasks, and delegates to specialized sub-agents. Start simple: 2 sub-agents.</div>
+    </div>
+    <div class="day-card phase-3-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🔍</span>
+      <div class="day-num">DAY 19</div>
+      <div class="day-title">Research Agent: Web + Summarize</div>
+      <div class="day-task">Build a focused research agent. Give it a topic, it searches 5 sources, reads them, then writes a structured briefing report for you to review.</div>
+    </div>
+    <div class="day-card phase-3-card" onclick="toggleDone(this)">
+      <span class="day-emoji">✅</span>
+      <div class="day-num">DAY 20</div>
+      <div class="day-title">Supervisor Mode: Human-in-the-Loop</div>
+      <div class="day-task">Design approval checkpoints. Agent pauses before irreversible actions (sending emails, deleting files) and asks for your confirm/deny.</div>
+    </div>
+    <div class="day-card phase-3-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🧠</span>
+      <div class="day-num">DAY 21</div>
+      <div class="day-title">Vector Memory with Embeddings</div>
+      <div class="day-task">Intro to embeddings and semantic search. Store past conversations or documents as vectors. Agent retrieves relevant context automatically.</div>
+    </div>
+    <div class="day-card phase-3-card" onclick="toggleDone(this)">
+      <span class="day-emoji">📬</span>
+      <div class="day-num">DAY 22</div>
+      <div class="day-title">Notifications & Reporting</div>
+      <div class="day-task">Set up Telegram bot, Slack webhook, or SMS alerts. Agent sends you concise updates. You reply to approve/redirect tasks from your phone.</div>
+    </div>
+    <div class="day-card phase-3-card" onclick="toggleDone(this)">
+      <span class="day-emoji">⚠️</span>
+      <div class="day-num">DAY 23</div>
+      <div class="day-title">Error Handling & Agent Reliability</div>
+      <div class="day-task">Add try/catch, retry logic, and logging to all your agents. Build a simple dashboard file that tracks what each agent did and any failures.</div>
+    </div>
+    <div class="day-card phase-3-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🚀</span>
+      <div class="day-num">DAY 24</div>
+      <div class="day-title">Mini Project: Personal Research System</div>
+      <div class="day-task">Orchestrator assigns research tasks to a web agent, a summarizer agent, and a formatter agent. Delivers a clean report. You approve before saving.</div>
+    </div>
+  </div>
+
+  <div class="milestone milestone-amber">🚀 <span>Week 3 Milestone: You can design and run multi-agent pipelines with supervisor approval for safe, reliable automation.</span></div>
+
+  <div class="flow-arrow">↓</div>
+
+  <!-- PHASE 4 -->
+  <div class="phase-header phase-4">
+    <div class="phase-badge">Phase 4 · Days 25–30</div>
+    <div class="phase-line"></div>
+    <span style="font-size:12px;color:var(--muted);flex-shrink:0">YOUR PERSONAL AGENT SYSTEM</span>
+  </div>
+
+  <div class="days-grid">
+    <div class="day-card phase-4-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🗺️</span>
+      <div class="day-num">DAY 25</div>
+      <div class="day-title">Design Your Full Agent Architecture</div>
+      <div class="day-task">Map out ALL your daily tasks: emails, research, scheduling, reports. Design which agents handle what. Create a visual diagram of your system.</div>
+    </div>
+    <div class="day-card phase-4-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🏠</span>
+      <div class="day-num">DAY 26</div>
+      <div class="day-title">Build Your Personal "Agent Hub"</div>
+      <div class="day-task">Create a central Python script that launches and coordinates all your agents. Add a simple config file where you can enable/disable each agent.</div>
+    </div>
+    <div class="day-card phase-4-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🧪</span>
+      <div class="day-num">DAY 27</div>
+      <div class="day-title">Testing & Hardening Your Agents</div>
+      <div class="day-task">Write test scenarios. Intentionally break things. Verify error handling works. Make sure agents never take destructive action without your approval.</div>
+    </div>
+    <div class="day-card phase-4-card" onclick="toggleDone(this)">
+      <span class="day-emoji">📚</span>
+      <div class="day-num">DAY 28</div>
+      <div class="day-title">Document Everything</div>
+      <div class="day-task">Write a README for each agent. Document what it does, what tools it needs, and how to maintain it. Future-you will thank present-you.</div>
+    </div>
+    <div class="day-card phase-4-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🔒</span>
+      <div class="day-num">DAY 29</div>
+      <div class="day-title">Security & API Key Safety</div>
+      <div class="day-task">Move all secrets to .env files, add .gitignore, review what permissions each agent truly needs. Set up API usage alerts in Anthropic console.</div>
+    </div>
+    <div class="day-card phase-4-card" onclick="toggleDone(this)">
+      <span class="day-emoji">🎓</span>
+      <div class="day-num">DAY 30</div>
+      <div class="day-title">Live Test & Graduation Day!</div>
+      <div class="day-task">Run your full agent system for one real workday. Observe, supervise, and refine. Celebrate: you've gone from zero to autonomous AI agent architect! 🎉</div>
+    </div>
+  </div>
+
+  <div class="milestone milestone-red">🏅 <span>Day 30 Milestone: A fully running, personalized AI agent system that automates your daily tasks — with you as the supervisor.</span></div>
+
+  <!-- Tools Reference -->
+  <div class="tools-section">
+    <h3>🧰 Key Tools & Resources You'll Use</h3>
+    <div class="tools-grid">
+      <div class="tool-item"><strong>Claude Code</strong><span>AI coding agent in your terminal</span></div>
+      <div class="tool-item"><strong>Anthropic API</strong><span>claude-sonnet-4-6 model</span></div>
+      <div class="tool-item"><strong>Python 3.10+</strong><span>Core scripting language</span></div>
+      <div class="tool-item"><strong>MCP Servers</strong><span>Connect to apps (Notion, Slack…)</span></div>
+      <div class="tool-item"><strong>Cron / Scheduler</strong><span>Automate timing of agents</span></div>
+      <div class="tool-item"><strong>Telegram Bot API</strong><span>Mobile notifications & approvals</span></div>
+      <div class="tool-item"><strong>Gmail API</strong><span>Read and send emails</span></div>
+      <div class="tool-item"><strong>SerpAPI / Brave</strong><span>Web search for agents</span></div>
+      <div class="tool-item"><strong>JSON / SQLite</strong><span>Simple agent memory storage</span></div>
+      <div class="tool-item"><strong>docs.anthropic.com</strong><span>Official API documentation</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggleDone(card) {
+    card.classList.toggle('done');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const total = document.querySelectorAll('.day-card').length;
+    const done = document.querySelectorAll('.day-card.done').length;
+    const pct = Math.round((done / total) * 100);
+    document.getElementById('done-count').textContent = `${done} / ${total} DAYS COMPLETE`;
+    document.getElementById('done-pct').textContent = `${pct}%`;
+    document.getElementById('fill').style.width = pct + '%';
+  }
+
+  // Animate cards on load
+  document.querySelectorAll('.day-card').forEach((card, i) => {
+    card.style.animationDelay = (i * 0.04) + 's';
+  });
+
+  // Trigger progress bar
+  setTimeout(() => document.getElementById('fill').style.width = '0%', 100);
+</script>
+</body>
+</html>
